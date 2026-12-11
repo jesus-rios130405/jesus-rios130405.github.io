@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulso Comercial</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Menú Superior (30% Azul Marino + 10% Ámbar en estado activo) -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>Pulso Comercial</h1>
+    </div>
+
+    <nav class="top-nav" aria-label="Navegación principal">
+      <button class="nav-btn active" data-screen="clientes">1. Clientes</button>
+      <button class="nav-btn" data-screen="empleados">2. Empleados</button>
+      <button class="nav-btn" data-screen="equipos">3. Equipos</button>
+    </nav>
+
+    <button class="cart-badge" id="btnResumenRapido" title="Ver resumen de simulación">
+      🛒 <span id="badgeCount">1</span>
+    </button>
+  </header>
+
+  <!-- Contenedor Principal (60% Blanco / Superficies limpias) -->
+  <main class="container">
+    <!-- ==================== PANTALLA 1: CLIENTES ==================== -->
+    <section id="screen-clientes" class="screen active">
+      <div class="layout-with-rail">
+        <!-- Barra lateral inspirada en el boceto -->
+        <aside class="side-rail" aria-label="Accesos rápidos de cliente">
+          <button class="rail-item active" data-step="tiempos" title="Horarios">🏠</button>
+          <button class="rail-item" data-step="extras" title="Costos y Condiciones">🕒</button>
+        </aside>
+
+        <div class="main-panel">
+          <div class="section-header">
+            <h2>Configura tu Servicio</h2>
+            <p class="subtitle">Elige tus horarios y preferencias en pasos sencillos, sin complicaciones.</p>
+          </div>
+
+          <div class="grid-2">
+            <!-- Columna Izquierda: Formulario limpio y sin tecnicismos -->
+            <div class="card">
+              <h3>1. Registrar Tiempos Operativos</h3>
+              <p class="help-text">Selecciona la franja horaria en la que necesitas atención:</p>
+
+              <!-- Selector tipo rueda inspirado en tu dibujo (06:00 / 07:00 / 08:00 AM-PM) -->
+              <div class="time-wheel-group">
+                <div class="wheel-box">
+                  <span class="wheel-label">Hora de inicio</span>
+                  <div class="wheel-picker" id="startHourWheel">
+                    <button type="button" class="wheel-opt" data-val="06:00">06:00</button>
+                    <button type="button" class="wheel-opt selected" data-val="07:00">07:00</button>
+                    <button type="button" class="wheel-opt" data-val="08:00">08:00</button>
+                  </div>
+                  <div class="ampm-toggle" id="startAmPm">
+                    <button type="button" class="ampm-btn selected" data-val="AM">AM</button>
+                    <button type="button" class="ampm-btn" data-val="PM">PM</button>
+                  </div>
+                </div>
+
+                <span class="wheel-separator">a</span>
+
+                <div class="wheel-box">
+                  <span class="wheel-label">Hora de cierre</span>
+                  <div class="wheel-picker" id="endHourWheel">
+                    <button type="button" class="wheel-opt" data-val="06:00">06:00</button>
+                    <button type="button" class="wheel-opt selected" data-val="07:00">07:00</button>
+                    <button type="button" class="wheel-opt" data-val="08:00">08:00</button>
+                  </div>
+                  <div class="ampm-toggle" id="endAmPm">
+                    <button type="button" class="ampm-btn" data-val="AM">AM</button>
+                    <button type="button" class="ampm-btn selected" data-val="PM">PM</button>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="divider" />
+
+              <h3>2. Coste Adicional y Condiciones</h3>
+              <div class="form-group">
+                <label for="costeAdicional">¿Necesitas algún servicio extra?</label>
+                <select id="costeAdicional">
+                  <option value="0" data-label="Sin extras">Ninguno ($0)</option>
+                  <option value="35" data-label="Entrega prioritaria">Entrega el mismo día (+$35)</option>
+                  <option value="60" data-label="Soporte extendido">Atención en fin de semana (+$60)</option>
+                  <option value="95" data-label="Paquete completo">Instalación + Garantía total (+$95)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="condicionCliente">Condiciones de pago y entrega</label>
+                <select id="condicionCliente">
+                  <option value="1" data-desc="Pago estándar al recibir">Pago al recibir (Sin recargo)</option>
+                  <option value="0.95" data-desc="Pago adelantado (5% ahorro)">Pago adelantado (5% de descuento)</option>
+                  <option value="1.05" data-desc="Pago en 2 cuotas flexibles">En 2 cuotas mensuales (+5%)</option>
+                </select>
+              </div>
+
+              <button type="button" id="btnSimularCliente" class="btn-amber full-width">
+                Simular mi estimado ahora
+              </button>
+            </div>
+
+            <!-- Columna Derecha: Simulación clara en tiempo real -->
+            <div class="card simulation-card">
+              <div class="sim-header">
+                <span class="tag-navy">Simulación en vivo</span>
+                <h3>Resumen para el Cliente</h3>
+              </div>
+
+              <div class="sim-details" id="resultadoSimulacion">
+                <div class="sim-row">
+                  <span>Horario elegido:</span>
+                  <strong id="simHorario">07:00 AM – 07:00 PM (12 hrs)</strong>
+                </div>
+                <div class="sim-row">
+                  <span>Tarifa base por tiempo:</span>
+                  <strong id="simBase">$120.00</strong>
+                </div>
+                <div class="sim-row">
+                  <span>Servicio adicional:</span>
+                  <strong id="simExtra">Sin extras ($0.00)</strong>
+                </div>
+                <div class="sim-row">
+                  <span>Condición elegida:</span>
+                  <strong id="simCondicion">Pago estándar al recibir</strong>
+                </div>
+                <div class="sim-total">
+                  <span>Total estimado:</span>
+                  <span class="total-amount" id="simTotal">$120.00</span>
+                </div>
+              </div>
+
+              <p class="sim-note">
+                * Este cálculo es referencial y puedes ajustarlo las veces que quieras antes de confirmar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2: EMPLEADOS ==================== -->
+    <section id="screen-empleados" class="screen">
+      <div class="section-header flex-between">
+        <div>
+          <h2>Gestión Comercial y Cotizaciones</h2>
+          <p class="subtitle">Consulta contactos, trazabilidad de envíos y vigencia del catálogo.</p>
+        </div>
+
+        <!-- Versión de información de precios y catálogo -->
+        <div class="version-banner">
+          <span class="version-pill">Catálogo v4.2</span>
+          <div>
+            <strong>Lista de Precios: Q4-2026 (Vigente)</strong>
+            <small>Actualizado: 11 Dic 2026 • Aprobado por Dirección Comercial</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de filtros para ubicar contacto e historial -->
+      <div class="card filter-bar">
+        <div class="form-group">
+          <label for="filtroContacto">Buscar contacto o empresa</label>
+          <input type="text" id="filtroContacto" placeholder="Ej. Laura Gómez, Constructora Norte..." />
+        </div>
+        <div class="form-group">
+          <label for="filtroEstado">Estado de cotización</label>
+          <select id="filtroEstado">
+            <option value="todos">Todos los estados</option>
+            <option value="Enviada">Enviada</option>
+            <option value="En revisión">En revisión (Cambio solicitado)</option>
+            <option value="Aprobada">Aprobada</option>
+          </select>
+        </div>
+        <button type="button" id="btnLimpiarFiltros" class="btn-navy">Limpiar filtros</button>
+      </div>
+
+      <!-- Tabla de contactos, estado de envío e historial -->
+      <div class="card table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Contacto / Cliente</th>
+              <th>Versión Cotizada</th>
+              <th>Estado de Envío / Cambio</th>
+              <th>Último Movimiento en Historial</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tablaEmpleadosBody">
+            <!-- Se llena dinámicamente desde script.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Panel de historial detallado al seleccionar un contacto -->
+      <div class="card history-box" id="panelHistorial">
+        <h3>Historial del Contacto: <span id="historialNombre">Selecciona un contacto arriba</span></h3>
+        <ul class="timeline" id="listaHistorial">
+          <li>Haz clic en <strong>"Ver historial"</strong> en cualquier fila para revisar los cambios y envíos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 3: EQUIPOS ==================== -->
+    <section id="screen-equipos" class="screen">
+      <div class="section-header">
+        <h2>Operación de Equipos y Carga de Datos</h2>
+        <p class="subtitle">Carga registros extensos por pasos simples y mantén tus recordatorios al día.</p>
+      </div>
+
+      <div class="grid-equipos">
+        <!-- Carga amigable de datos extensos -->
+        <div class="card">
+          <div class="flex-between">
+            <h3>Carga Amigable de Datos Extensos</h3>
+            <span class="step-indicator" id="pasoTexto">Paso 1 de 2: Datos del Lote</span>
+          </div>
+
+          <!-- Barra de progreso amigable -->
+          <div class="progress-track">
+            <div class="progress-fill" id="barraProgreso" style="width: 50%;"></div>
+          </div>
+
+          <form id="formCargaExtensa">
+            <!-- Paso 1 -->
+            <div class="wizard-step active" id="wizardStep1">
+              <div class="form-group">
+                <label for="nombreLote">Nombre del proyecto o cuadrilla</label>
+                <input type="text" id="nombreLote" placeholder="Ej. Despliegue Zona Sur - Lote #18" required />
+              </div>
+              <div class="form-group">
+                <label for="responsableEquipo">Equipo asignado</label>
+                <select id="responsableEquipo">
+                  <option value="Equipo Alfa (Campo)">Equipo Alfa (Campo)</option>
+                  <option value="Equipo Beta (Logística)">Equipo Beta (Logística)</option>
+                  <option value="Equipo Gamma (Soporte)">Equipo Gamma (Soporte)</option>
+                </select>
+              </div>
+              <button type="button" id="btnSiguientePaso" class="btn-navy">Continuar a carga masiva →</button>
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="wizard-step" id="wizardStep2">
+              <div class="form-group">
+                <label for="datosExtensos">Pega aquí tu listado extenso (una línea por registro) o carga un lote de ejemplo:</label>
+                <textarea id="datosExtensos" rows="5" placeholder="ID-101 | Instalación Nodo A | Completado&#10;ID-102 | Revisión Cableado | Pendiente"></textarea>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="btnCargarEjemplo" class="btn-outline">Autocompletar 50 registros de prueba</button>
+                <button type="button" id="btnVolverPaso" class="btn-outline">← Volver</button>
+                <button type="submit" class="btn-amber">Procesar y Guardar Lote</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="batch-status" id="estadoCarga">
+            Sin cargas recientes en esta sesión.
+          </div>
+        </div>
+
+        <!-- Recordatorios de tareas actualizados -->
+        <div class="card">
+          <div class="flex-between">
+            <h3>Recordatorios Actualizados</h3>
+            <span class="live-dot">● En vivo</span>
+          </div>
+          <p class="help-text">Tareas sincronizadas hace un momento:</p>
+
+          <div class="quick-add-reminder">
+            <input type="text" id="nuevoRecordatorio" placeholder="Nuevo recordatorio rápido..." />
+            <button type="button" id="btnAgregarRecordatorio" class="btn-amber">+</button>
+          </div>
+
+          <ul class="reminder-list" id="listaRecordatorios">
+            <!-- Se llena desde script.js -->
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast de notificaciones reales -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
